@@ -1,0 +1,30 @@
+# model weights and checkpoints (stored in the GCS bucket, see README)
+*.pth
+*.pt
+*.onnx
+*.engine
+
+# videos and large data
+*.mp4
+*.avi
+*.mov
+datasets/
+video_tests/
+runs/
+Model/
+WanDB/
+wandb/
+output/
+
+# python / editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.bak
+
+# secrets
+.env
+.netrc
+*.key

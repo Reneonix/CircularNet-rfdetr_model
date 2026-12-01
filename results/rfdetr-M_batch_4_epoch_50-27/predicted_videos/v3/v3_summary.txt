@@ -1,0 +1,14 @@
+Input video        : v3.mp4
+Model              : checkpoint_best_total.pth (RF-DETR Seg Medium 432, 5 classes)
+Confidence cut-off : 0.40
+Frames processed   : 938  (1280x800, 27.7 frames per second, 33.9 s long)
+Processing speed   : 9.7 frames per second (97 s in total, model only 25.2 fps)
+Most objects in one frame : 83
+Average objects per frame, by class (average confidence):
+  Ferrous :    0.0
+  plastic :   17.1   (0.73)
+  Stone   :    3.2   (0.59)
+  Ceramic :    0.2   (0.49)
+  glass   :   16.7   (0.72)
+Note: these are detections per frame, not unique pieces. The same piece is
+counted again in every frame it is visible in.

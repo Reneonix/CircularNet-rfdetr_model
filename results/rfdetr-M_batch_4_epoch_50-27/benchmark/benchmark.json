@@ -1,0 +1,204 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "gpu_count": 2,
+    "gpu_memory_gb": 79.2,
+    "gpu_driver": "580.178.04",
+    "gpu_max_sm_clock_mhz": "1980",
+    "gpu_power_limit_w": "700.00",
+    "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "cpu_physical_cores": 26,
+    "cpu_logical_cores": 52,
+    "ram_gb": 460,
+    "os": "Ubuntu 24.04.5 LTS"
+  },
+  "software": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "rfdetr": "1.5.2",
+    "opencv": "4.14.0",
+    "numpy": "2.5.5"
+  },
+  "model": {
+    "checkpoint": "/home/naveenkumar_reneonix_com/Projects/CircularNet/Model/rfdetr-seg-medium-432-v1/checkpoint_best_total.pth",
+    "checkpoint_mb": 141.8,
+    "architecture": "RF-DETR Seg Medium (DINOv2 windowed-small backbone)",
+    "parameters": 35388429,
+    "classes": [
+      "Ferrous",
+      "plastic",
+      "Stone",
+      "Ceramic",
+      "glass"
+    ],
+    "input_resolution": "432x432",
+    "source_frames": "1280x800 RGB from v3.mp4",
+    "queries": 200,
+    "confidence_threshold": 0.4
+  },
+  "predict_end_to_end": {
+    "fp32_eager": {
+      "mean_ms": 21.97,
+      "p50_ms": 21.91,
+      "p90_ms": 22.96,
+      "p99_ms": 23.96,
+      "min_ms": 20.57,
+      "fps": 45.5,
+      "avg_objects_per_frame": 9.9,
+      "peak_gpu_memory_gb": 1.14
+    },
+    "fp32_optimized": {
+      "mean_ms": 14.24,
+      "p50_ms": 14.18,
+      "p90_ms": 14.64,
+      "p99_ms": 15.65,
+      "min_ms": 13.27,
+      "fps": 70.2,
+      "avg_objects_per_frame": 9.9
+    },
+    "fp16_optimized": {
+      "mean_ms": 14.23,
+      "p50_ms": 14.07,
+      "p90_ms": 15.17,
+      "p99_ms": 16.04,
+      "min_ms": 13.18,
+      "fps": 70.3,
+      "avg_objects_per_frame": 9.8,
+      "peak_gpu_memory_gb": 0.91
+    }
+  },
+  "stage_breakdown_fp16_b1": {
+    "1_to_tensor_upload": 3.04,
+    "2_normalize_resize": 0.3,
+    "3_model": 8.26,
+    "4_postprocess_masks_fullsize": 1.6,
+    "5_threshold_copy_to_cpu": 4.25,
+    "total_ms": 17.45
+  },
+  "model_only_gpu": {
+    "fp32_batch1": {
+      "mean_ms": 6.76,
+      "p50_ms": 6.61,
+      "p90_ms": 7.16,
+      "p99_ms": 8.08,
+      "min_ms": 6.5,
+      "fps": 147.9,
+      "images_per_s": 147.9,
+      "ms_per_image": 6.76,
+      "peak_gpu_memory_gb": 0.59
+    },
+    "fp32_batch4": {
+      "mean_ms": 12.16,
+      "p50_ms": 12.1,
+      "p90_ms": 12.39,
+      "p99_ms": 12.61,
+      "min_ms": 12.0,
+      "fps": 82.3,
+      "images_per_s": 328.9,
+      "ms_per_image": 3.04,
+      "peak_gpu_memory_gb": 0.87
+    },
+    "fp32_batch8": {
+      "mean_ms": 18.77,
+      "p50_ms": 18.69,
+      "p90_ms": 19.07,
+      "p99_ms": 19.38,
+      "min_ms": 18.59,
+      "fps": 53.3,
+      "images_per_s": 426.2,
+      "ms_per_image": 2.35,
+      "peak_gpu_memory_gb": 1.2
+    },
+    "fp32_batch16": {
+      "mean_ms": 32.67,
+      "p50_ms": 32.58,
+      "p90_ms": 32.91,
+      "p99_ms": 33.29,
+      "min_ms": 32.5,
+      "fps": 30.6,
+      "images_per_s": 489.7,
+      "ms_per_image": 2.04,
+      "peak_gpu_memory_gb": 1.32
+    },
+    "fp16_batch1": {
+      "mean_ms": 7.11,
+      "p50_ms": 6.96,
+      "p90_ms": 7.61,
+      "p99_ms": 8.28,
+      "min_ms": 6.8,
+      "fps": 140.6,
+      "images_per_s": 140.6,
+      "ms_per_image": 7.11,
+      "peak_gpu_memory_gb": 0.65
+    },
+    "fp16_batch4": {
+      "mean_ms": 9.22,
+      "p50_ms": 9.04,
+      "p90_ms": 9.6,
+      "p99_ms": 10.4,
+      "min_ms": 8.89,
+      "fps": 108.5,
+      "images_per_s": 433.8,
+      "ms_per_image": 2.31,
+      "peak_gpu_memory_gb": 0.78
+    },
+    "fp16_batch8": {
+      "mean_ms": 12.29,
+      "p50_ms": 12.21,
+      "p90_ms": 12.52,
+      "p99_ms": 12.84,
+      "min_ms": 12.1,
+      "fps": 81.4,
+      "images_per_s": 650.9,
+      "ms_per_image": 1.54,
+      "peak_gpu_memory_gb": 0.94
+    },
+    "fp16_batch16": {
+      "mean_ms": 19.79,
+      "p50_ms": 19.69,
+      "p90_ms": 20.05,
+      "p99_ms": 20.3,
+      "min_ms": 19.58,
+      "fps": 50.5,
+      "images_per_s": 808.5,
+      "ms_per_image": 1.24,
+      "peak_gpu_memory_gb": 0.87
+    }
+  },
+  "model_only_cpu": {
+    "1_threads": {
+      "mean_ms": 801.19,
+      "p50_ms": 797.34,
+      "p90_ms": 812.7,
+      "p99_ms": 816.13,
+      "min_ms": 789.94,
+      "fps": 1.2
+    },
+    "8_threads": {
+      "mean_ms": 166.63,
+      "p50_ms": 166.95,
+      "p90_ms": 168.79,
+      "p99_ms": 169.76,
+      "min_ms": 164.09,
+      "fps": 6.0
+    },
+    "26_threads": {
+      "mean_ms": 118.5,
+      "p50_ms": 112.29,
+      "p90_ms": 131.26,
+      "p99_ms": 141.84,
+      "min_ms": 111.64,
+      "fps": 8.4
+    },
+    "52_threads": {
+      "mean_ms": 112.47,
+      "p50_ms": 112.32,
+      "p90_ms": 113.59,
+      "p99_ms": 114.08,
+      "min_ms": 111.03,
+      "fps": 8.9
+    }
+  }
+}
